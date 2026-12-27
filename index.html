@@ -53,7 +53,7 @@ async function run(fn){
 }
 async function botsTalk(){
  for(const p of alive()){
-  const t=await ask(p,'Твоя реплика в чате.');
+  const t=await ask(p,'Твоя реплика. Не здоровайся и не повторяй других. Назови, кого подозреваешь и почему, или защищайся. Отвечай на слова других.');
   history.push(p.name+': '+t);add(p.name,t);
  }
 }
