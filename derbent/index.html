@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дербент — ворота Каспия</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0d1420;color:#efe6d3;font-family:Georgia,serif;line-height:1.65;overflow-x:hidden}
+#bar{position:fixed;top:0;left:0;height:3px;background:#e0a84e;width:0;z-index:9}
+header{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:18svh 20px 0;background:linear-gradient(#0d1420,#2b2a4a 45%,#b5603a 80%,#e6a057)}
+h1{font-size:clamp(52px,17vw,130px);letter-spacing:4px;color:#ffe9bd;text-shadow:0 6px 30px #0008}
+header p{font-size:19px;max-width:520px}
+.btn{margin-top:24px;display:inline-block;padding:13px 28px;border:1px solid #ffe9bd;border-radius:40px;color:#ffe9bd;text-decoration:none;font-family:sans-serif}
+header svg{position:absolute;bottom:-1px;left:0;width:100%;height:36svh}
+main{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 0}
+h2{font-size:32px;color:#e0a84e;margin-bottom:20px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.nums div{background:#162032;border-radius:14px;padding:16px 6px;font:13px sans-serif}
+.nums b{display:block;font:30px Georgia,serif;color:#ffe9bd}
+.line{border-left:2px solid #e0a84e66;padding-left:22px}
+.ev{position:relative;margin-bottom:28px}
+.ev::before{content:'';position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:#e0a84e;box-shadow:0 0 0 5px #e0a84e33}
+.ev b{color:#ffcf7a;font-size:21px;display:block}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:linear-gradient(150deg,#1d2a40,#141c2b);border:1px solid #e0a84e33;border-radius:18px;padding:22px}
+.card h3{color:#ffe9bd;margin-bottom:8px}
+#q button{display:block;width:100%;margin-top:10px;padding:14px;border-radius:12px;border:1px solid #e0a84e66;background:#162032;color:#efe6d3;font-size:16px;text-align:left}
+footer{margin-top:70px;padding:30px 20px;text-align:center;font:13px sans-serif;color:#9aa5b8;border-top:1px solid #ffffff14}
+footer a{color:#e0a84e}
+.hide{opacity:0;transform:translateY(30px)}
+.fade{transition:opacity .8s,transform .8s}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+ <h1>ДЕРБЕНТ</h1>
+ <p>Город между горами и морем, веками запиравший Каспийский проход</p>
+ <a class="btn" href="#story">Открыть историю ↓</a>
+ <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="#3a2b3f" d="M0 180L130 70L230 140L330 60L470 180L800 230V300H0Z"/>
+  <path fill="#24506b" d="M430 215H800V300H430Z"/>
+  <path fill="#7a4a35" d="M40 130h16v-14h14v14h16v-14h14v14h16v-14h14v14h16v60L800 250v50H0V190h40Z"/>
+  <path fill="#0d1420" d="M0 300V255Q200 215 400 265T800 280V300Z"/>
+  <path fill="#2a1a18" d="M80 190v-25a12 12 0 0 1 24 0v25Z"/>
+ </svg>
+</header>
+<main>
+<section id="story">
+ <h2>Коротко о городе</h2>
+ <p>Дербент называют одним из древнейших городов России. Он стоит там, где Кавказские горы почти подходят к Каспию. Кто держал эту узкую полосу земли, тот контролировал дорогу с севера на юг. Отсюда и название: по-персидски «дербенд» означает «запертые ворота».</p>
+</section>
+<section class="nums">
+ <div><b>VI в.</b>каменные укрепления</div>
+ <div><b>734</b>Джума-мечеть</div>
+ <div><b>2003</b>список ЮНЕСКО</div>
+</section>
+<section>
+ <h2>Лента времени</h2>
+ <div class="line">
+  <div class="ev"><b>VIII в. до н. э.</b>К этому времени относят следы плотного заселения местности.</div>
+  <div class="ev"><b>438 год</b>Персы основывают крепость, с которой ведёт начало современный город.</div>
+  <div class="ev"><b>VI век</b>При шахе Хосрове I Ануширване строят каменные стены и цитадель.</div>
+  <div class="ev"><b>733–734</b>Арабский полководец Маслама утверждается в городе. Появляется Джума-мечеть.</div>
+  <div class="ev"><b>XIII век</b>Дербент завоёвывают монголы.</div>
+  <div class="ev"><b>1722</b>Пётр I приходит в Дербент во время Персидского похода.</div>
+  <div class="ev"><b>1735</b>Город возвращается Персии.</div>
+  <div class="ev"><b>1813</b>По Гюлистанскому договору Дербент переходит к России.</div>
+ </div>
+</section>
+<section>
+ <h2>Что увидеть</h2>
+ <div class="cards">
+  <div class="card"><h3>🏰 Нарын-Кала</h3>Цитадель на холме над городом. Внутри сохранились бани, водохранилища и постройки разных веков.</div>
+  <div class="card"><h3>🧱 Крепостные стены</h3>Две стены тянулись от цитадели к морю и перекрывали проход.</div>
+  <div class="card"><h3>🕌 Джума-мечеть</h3>Считается старейшей мечетью России. Во дворе растут огромные платаны.</div>
+  <div class="card"><h3>🏠 Домик Петра I</h3>Память о нескольких днях, которые царь провёл в городе в 1722 году.</div>
+ </div>
+</section>
+<section>
+ <h2>Проверь себя</h2>
+ <div id="q"></div>
+</section>
+</main>
+<footer>
+ Источники: <a href="https://culture.ru/themes/254999/dostoprimechatelnosti-dagestana">Культура.РФ</a>,
+ <a href="https://www.worldhistory.org/Derbent/">World History Encyclopedia</a>,
+ <a href="https://en.unesco.org/silkroad/content/derbent">UNESCO</a>
+</footer>
+<script>
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%'});
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hide');io.unobserve(e.target)}}));
+ document.querySelectorAll('.ev,.card').forEach(el=>{el.classList.add('hide','fade');io.observe(el)});
+}
+const Q=[['Кто построил каменные стены в VI веке?',['Хосров I','Пётр I','Тимур'],0],['В каком году Дербент внесли в список ЮНЕСКО?',['1813','2003','2015'],1],['Что значит название города?',['Город у реки','Запертые ворота','Белая гора'],1]];
+const box=document.getElementById('q');let i=0,score=0;
+function show(){
+ box.textContent='';
+ const p=document.createElement('p');box.appendChild(p);
+ if(i>=Q.length){p.textContent='Твой результат: '+score+' из '+Q.length;const b=document.createElement('button');b.textContent='Ещё раз';b.onclick=()=>{i=0;score=0;show()};box.appendChild(b);return}
+ const [text,answers,right]=Q[i];p.textContent=text;
+ let done=false;
+ answers.forEach((a,n)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(done)return;done=true;if(n===right){score++;b.style.background='#2e6b45'}else{b.style.background='#8a3232';box.querySelectorAll('button')[right].style.background='#2e6b45'}setTimeout(()=>{i++;show()},900)};box.appendChild(b)});
+}
+show();
+</script>
+</body>
+</html>
