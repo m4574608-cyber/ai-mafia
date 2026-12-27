@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-мафия</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#eee;margin:0;display:flex;flex-direction:column;height:100dvh}
+#top,#bar{display:flex;gap:6px;padding:10px;background:#222;align-items:center}
+#log{flex:1;overflow-y:auto;padding:10px}
+.m{margin:6px 0;padding:8px 10px;border-radius:8px;background:#1e1e1e}
+.m b{color:#7cf}
+.sys{color:#fc6;background:#2a2410}
+#inp{flex:1;min-width:0;padding:10px;border-radius:8px;border:0;font-size:16px}
+button{padding:10px;border:0;border-radius:8px;background:#36c;color:#fff;font-size:14px}
+</style>
+</head>
+<body>
+<div id="top"><b>AI-мафия</b><button onclick="setKey()">Ключ</button><button onclick="newGame()">Новая игра</button><span id="st"></span></div>
+<div id="log"></div>
+<div id="bar"><input id="inp" placeholder="Твоё сообщение..."><button onclick="say()">Сказать</button><button onclick="vote()">Голосуем</button></div>
+<script>
+const NAMES=['Макс','Лиза','Борис','Аня'];
+const MODEL='openai/gpt-oss-20b';
+let players=[],history=[],busy=false,over=false;
+const log=document.getElementById('log');
+function key(){return localStorage.getItem('groqkey')||''}
+function setKey(){const k=prompt('Вставь ключ Groq (начинается с gsk_)');if(k)localStorage.setItem('groqkey',k.trim())}
+function add(who,txt,cls){const d=document.createElement('div');d.className='m '+(cls||'');if(who){const b=document.createElement('b');b.textContent=who+': ';d.appendChild(b)}d.appendChild(document.createTextNode(txt));log.appendChild(d);log.scrollTop=log.scrollHeight}
+function alive(){return players.filter(p=>p.alive)}
+function status(){document.getElementById('st').textContent='Живы: '+(alive().length+1)}
+function newGame(){
+ if(busy)return;
+ log.innerHTML='';history=[];over=false;
+ const m=Math.floor(Math.random()*4);
+ players=NAMES.map((n,i)=>({name:n,role:i===m?'мафия':'мирный',alive:true}));
+ add('','Игра началась. Ты мирный житель. Среди 4 ботов один мафиози. Напиши что-нибудь, потом жми «Голосуем».','sys');
+ status();
+}
+async function ask(p,task){
+ const sys='Ты играешь в мафию в чате. Твоё имя '+p.name+', твоя роль: '+p.role+'. '+(p.role==='мафия'?'Скрывай это и переводи подозрения на других.':'Ищи мафию.')+' В игре: '+alive().map(x=>x.name).join(', ')+' и Игрок. Отвечай по-русски, одной-двумя короткими фразами, без имени в начале.';
+ const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key()},body:JSON.stringify({model:MODEL,reasoning_effort:'low',messages:[{role:'system',content:sys},{role:'user',content:'Чат до этого:\n'+history.slice(-20).join('\n')+'\n\n'+task}]})});
+ const j=await r.json();
+ if(!r.ok)throw new Error(j.error?j.error.message:'код '+r.status);
+ return (j.choices[0].message.content||'...').trim();
+}
+async function run(fn){
+ if(busy||over)return;
+ if(!key()){setKey();if(!key())return}
+ busy=true;
+ try{await fn()}catch(e){add('','Ошибка: '+e.message,'sys')}
+ busy=false;
+}
+async function botsTalk(){
+ for(const p of alive()){
+  const t=await ask(p,'Твоя реплика в чате.');
+  history.push(p.name+': '+t);add(p.name,t);
+ }
+}
+function say(){
+ const inp=document.getElementById('inp'),v=inp.value.trim();
+ if(!v||busy||over)return;
+ run(async()=>{inp.value='';history.push('Игрок: '+v);add('Ты',v);await botsTalk()});
+}
+function vote(){
+ run(async()=>{
+  const votes={};
+  for(const p of alive()){
+   const others=alive().filter(x=>x!==p).map(x=>x.name);
+   const t=await ask(p,'Голосование. Кого казнить? Ответь одним именем из списка: '+others.join(', '));
+   const name=others.find(n=>t.includes(n));
+   if(name){votes[name]=(votes[name]||0)+1;add('','Голос: '+p.name+' против '+name,'sys')}
+  }
+  const mine=(prompt('Против кого голосуешь? '+alive().map(x=>x.name).join(', '))||'').trim().toLowerCase();
+  const my=alive().find(x=>x.name.toLowerCase()===mine);
+  if(my)votes[my.name]=(votes[my.name]||0)+1;
+  const sorted=Object.entries(votes).sort((a,b)=>b[1]-a[1]);
+  if(!sorted.length||(sorted[1]&&sorted[1][1]===sorted[0][1])){add('','Ничья, никого не казнили.','sys');return}
+  const v=players.find(p=>p.name===sorted[0][0]);v.alive=false;
+  add('','Казнён '+v.name+'. Роль: '+v.role+'.','sys');
+  history.push('Казнён '+v.name+', роль: '+v.role);
+  if(v.role==='мафия'){over=true;add('','Победа! Мафия найдена.','sys');return}
+  const dead=alive().find(p=>p.role!=='мафия');
+  if(dead){dead.alive=false;add('','Ночью мафия убрала: '+dead.name+'.','sys');history.push('Ночью убит '+dead.name)}
+  status();
+  if(alive().length<=1){over=true;add('','Мафия победила.','sys')}
+ });
+}
+newGame();
+</script>
+</body>
+</html>
